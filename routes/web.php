@@ -71,6 +71,8 @@ Route::post('/grades/fetch', [DashboardController::class, 'getGrades'])->name('g
 Route::get('/dashboard/attendance', [DashboardController::class, 'attendance']);
 Route::post('/attendance/fetch', [DashboardController::class, 'getAttendance'])->name('attendance.fetch');
 Route::get('/dashboard/schedule', [DashboardController::class, 'schedule']);
+Route::post('/schedule/SchoolFetch', [DashboardController::class, 'getClass'])->name('schools.fetch');
+Route::post('/schedule/ScheduleFetch', [DashboardController::class, 'fetchSchedule'])->name('schedule.fetch');
 Route::get('/dashboard/testsHomeworks', [DashboardController::class, 'testsHomeworks']);
 Route::get('/dashboard/school', [DashboardController::class, 'school']);
 Route::get('/dashboard/meetings', [DashboardController::class, 'meetings']);

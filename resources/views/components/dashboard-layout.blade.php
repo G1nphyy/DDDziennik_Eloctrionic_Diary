@@ -8,11 +8,11 @@
 </head>
 <body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-200">
 
-<div class="flex h-screen">
+<div class="flex min-h-screen">
     <!-- Sidebar -->
-    <aside class="w-64 bg-white shadow-md dark:bg-gray-800 dark:text-white flex flex-col p-5 space-y-4 rounded-ee-lg">
+    <aside class="w-64 bg-white shadow-md dark:bg-gray-800 dark:text-white flex flex-col p-5 space-y-4 rounded-ee-lg sticky top-0 self-start h-dvh ">
         <h2 class="text-2xl font-bold">Dashboard</h2>
-        <nav class="space-y-2">
+        <nav class="space-y-2 overflow-auto">
             <x-dashboard-button href="/dashboard">Home</x-dashboard-button>
             <x-dashboard-button href="/dashboard/grades">Grades</x-dashboard-button>
             <x-dashboard-button href="/dashboard/attendance">Attendance</x-dashboard-button>
@@ -29,7 +29,7 @@
     <!-- Main Content -->
     <div class="flex-1 flex flex-col">
         <!-- Navbar -->
-        <header class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center border-b border-gray-200 dark:border-gray-700 relative">
+        <header class="bg-white dark:bg-gray-800 shadow-md p-4 flex justify-between items-center border-b border-gray-200 dark:border-gray-700 sticky top-0 z-40">
             <div class="absolute bottom-0 left-0 translate-y-98/100 w-6 h-6 bg-white dark:bg-gray-800 overflow-hidden">
                 <div class="absolute bottom-0 left-0 w-6 h-6 rounded-tl-2xl bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"></div>
             </div>

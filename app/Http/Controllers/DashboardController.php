@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\Grades;
+use App\Models\Schedule;
 use App\Models\Schools;
 use App\Models\User;
 use App\Models\UserRole;
@@ -198,10 +199,57 @@ class DashboardController extends Controller
             return view('dashboards.schedule.parent_school');
         }
         if ($role_name == 'admin_db') {
-            return view('dashboards.schedule.admin_db');
+
+            $schools = searchSchools();
+
+            return view('dashboards.schedule.admin_db', compact('schools'));
         } else {
             return redirect('/');
         }
+    }
+
+    function getClass(Request $request): JsonResponse{
+        $request->validate([
+            'user_token' => 'required|string',
+        ]);
+
+        try {
+            $schoolId = Crypt::decryptString($request->user_token);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Invalid token'], 400);
+        }
+
+        $Class = Schools::join('classes', 'classes.school_id', '=', 'schools.id')
+            ->where('schools.id', $schoolId)
+            ->get();
+
+        return response()->json([
+            'class' => $Class,
+        ]);
+    }
+
+    function fetchSchedule(Request $request): JsonResponse
+    {
+        $id = $request->id;
+
+        $schedule = Schedule::leftjoin('subjects', 'schedules.subject_id', '=', 'subjects.id')
+            ->Leftjoin('users', 'schedules.teacher_id', '=', 'users.id')
+            ->Leftjoin('classes', 'schedules.class_id', '=', 'classes.id')
+            ->where('classes.id', $id)
+            ->select([
+                    'first_name',
+                    'last_name',
+                    'start_time',
+                    'end_time',
+                    'subjects.name as subject_name',
+                    'classes.name as class_name',
+                    'schedule_id as id',
+                    'day_of_week',
+            ])->get();
+
+        return response()->json([
+            'schedule' => $schedule
+        ]);
     }
 
     function testsHomeworks(): object
@@ -295,6 +343,7 @@ class DashboardController extends Controller
             return redirect('/');
         }
     }
+
 }
 
 function userSearch() : array
@@ -345,4 +394,12 @@ function userSearch() : array
             ->paginate(12);
     }
     return [$users, $schools];
+}
+function searchSchools() : object
+{
+    $schools = Schools::where('name', "like", "%".request("search")."%")->paginate(6);
+    if ($schools->isEmpty()) {
+        $schools = Schools::all();
+    }
+    return $schools;
 }
