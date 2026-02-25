@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('description');
-            $table->foreignIdFor(schools::class, 'school_id');
+            $table->foreignId('school_id')->constrained( "schools");
             $table->timestamps();
         });
     }

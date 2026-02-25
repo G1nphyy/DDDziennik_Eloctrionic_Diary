@@ -9,15 +9,30 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class GradeCategoryFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
+        $name = fake()->randomElement([
+            'Sprawdzian',
+            'Kartkówka',
+            'Odpowiedź ustna',
+            'Praca domowa',
+            'Projekt',
+            'Aktywność',
+        ]);
+
+        // W migracji defaultWeight jest stringiem, więc zapisujemy jako string.
+        $defaultWeight = match ($name) {
+            'Sprawdzian' => '5',
+            'Kartkówka' => '3',
+            'Odpowiedź ustna' => '2',
+            'Projekt' => '4',
+            'Praca domowa' => '1',
+            default => '1',
+        };
+
         return [
-            //
+            'name' => $name,
+            'defaultWeight' => $defaultWeight,
         ];
     }
 }

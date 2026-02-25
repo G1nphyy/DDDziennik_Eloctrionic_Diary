@@ -17,10 +17,10 @@ return new class extends Migration
     {
         Schema::create('schedule_modifications', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(Schedule::class, 'schedule_id');
-            $table->foreignIdFor(User::class, 'new_teacher_id');
-            $table->foreignIdFor(Classes::class, 'new_class_id');
-            $table->foreignIdFor(Classrooms::class, 'new_classroom_id');
+            $table->foreignId('schedule_id')->constrained("schedules");
+            $table->foreignId('new_teacher_id')->constrained("users");
+            $table->foreignId('new_class_id')->constrained("classes");
+            $table->foreignId('new_classroom_id')->constrained("classrooms");
             $table->date('modification_date');
             $table->integer('new_day_of_week');
             $table->time('new_start_time');

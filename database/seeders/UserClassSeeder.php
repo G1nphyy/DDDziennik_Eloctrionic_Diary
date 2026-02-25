@@ -13,6 +13,6 @@ class UserClassSeeder extends Seeder
      */
     public function run(): void
     {
-        UserClass::factory(100)->create();
+        UserClass::factory(1600)->create();
     }
 }

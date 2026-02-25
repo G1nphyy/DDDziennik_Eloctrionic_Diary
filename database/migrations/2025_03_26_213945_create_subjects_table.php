@@ -16,8 +16,8 @@ return new class extends Migration
         Schema::create('subjects', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->foreignIdFor(Classes::class, 'class_id');
-            $table->foreignIdFor(schools::class, 'school_id');
+            $table->foreignId('class_id')->constrained("classes");
+            $table->foreignId('school_id')->constrained("schools");
             $table->timestamps();
         });
     }

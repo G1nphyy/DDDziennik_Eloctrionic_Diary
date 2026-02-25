@@ -2,16 +2,13 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Students_tests_homeworks;
 use Illuminate\Database\Seeder;
 
 class StudentsTestsHomeworksSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        Students_tests_homeworks::factory(2200)->create();
     }
 }

@@ -2,17 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Roles;
+use Illuminate\Database\Seeder;
 
 class RolesSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Roles::factory(5)->create();
+        foreach (['admin', 'student', 'admin_db', 'teacher'] as $roleName) {
+            Roles::query()->firstOrCreate(['name' => $roleName]);
+        }
     }
 }

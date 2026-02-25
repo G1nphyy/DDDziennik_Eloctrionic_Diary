@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Schools;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,16 +10,13 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ClassroomsFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
+        $type = fake()->randomElement(['Sala', 'Pracownia', 'Lab', 'Aula', 'Biblioteka']);
+
         return [
-            'name' => fake()->name(),
-            'school_id' => 1,
+            'name' => $type . ' ' . fake()->numberBetween(1, 320),
+            'school_id' => Schools::query()->inRandomOrder()->value('id') ?? 1,
         ];
     }
 }

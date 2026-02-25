@@ -2,6 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Classes;
+use App\Models\Class_textbooks;
+use App\Models\Textbooks;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,15 +12,16 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ClassTextbooksFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected $model = Class_textbooks::class;
+
     public function definition(): array
     {
+        $classId = Classes::query()->inRandomOrder()->value('id') ?? 1;
+        $textbookId = Textbooks::query()->inRandomOrder()->value('id') ?? 1;
+
         return [
-            //
+            'class_id' => $classId,
+            'textbook_id' => $textbookId,
         ];
     }
 }

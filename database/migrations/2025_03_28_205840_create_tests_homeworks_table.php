@@ -17,10 +17,10 @@ return new class extends Migration
     {
         Schema::create('tests_homeworks', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(schools::class, 'school_id');
-            $table->foreignIdFor(classes::class, 'class_id');
-            $table->foreignIdFor(subjects::class, 'subject_id');
-            $table->foreignIdFor(User::class , 'teacher_id');
+            $table->foreignId('school_id')->constrained("schools");
+            $table->foreignId('class_id')->constrained("classes");
+            $table->foreignId('subject_id')->constrained("subjects");
+            $table->foreignId( 'teacher_id')->constrained("users");
             $table->enum('type', ['homework', 'test', 'quiz']);
             $table->string('name');
             $table->text('description');

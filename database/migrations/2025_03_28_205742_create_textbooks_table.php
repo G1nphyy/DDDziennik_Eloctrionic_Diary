@@ -15,8 +15,8 @@ return new class extends Migration
     {
         Schema::create('textbooks', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(schools::class, 'school_id');
-            $table->foreignIdFor(subjects::class, 'subject_id');
+            $table->foreignId('school_id')->constrained("schools");
+            $table->foreignId('subject_id')->constrained("subjects");
             $table->string('title');
             $table->string('author');
             $table->string('publisher');

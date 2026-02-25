@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Classes;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,16 +11,11 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class UserClassFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'user_id' => 1,
-            'class_id' => 1,
+            'user_id' => User::query()->inRandomOrder()->value('id') ?? 1,
+            'class_id' => Classes::query()->inRandomOrder()->value('id') ?? 1,
         ];
     }
 }

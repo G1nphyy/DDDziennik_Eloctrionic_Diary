@@ -13,6 +13,6 @@ class SubjectsSeeder extends Seeder
      */
     public function run(): void
     {
-        Subjects::factory(100)->create();
+        Subjects::factory(2200)->create();
     }
 }

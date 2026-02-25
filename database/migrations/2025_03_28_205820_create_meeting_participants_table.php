@@ -16,8 +16,8 @@ return new class extends Migration
     {
         Schema::create('meeting_participants', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class , 'participant_id');
-            $table->foreignIdFor(Meetings::class, 'meeting_id')->cascadeOnUpdate()->cascadeOnDelete();
+            $table->foreignId('participant_id')->constrained("users");
+            $table->foreignId('meeting_id')->constrained("meetings")->cascadeOnUpdate()->cascadeOnDelete();
             $table->enum('status', ['pending', 'accepted', 'rejected', 'declined']);
             $table->timestamps();
         });

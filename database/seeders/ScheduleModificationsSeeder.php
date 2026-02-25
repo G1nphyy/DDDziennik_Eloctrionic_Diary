@@ -2,16 +2,13 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Schedule_modifications;
 use Illuminate\Database\Seeder;
 
 class ScheduleModificationsSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        Schedule_modifications::factory(220)->create();
     }
 }

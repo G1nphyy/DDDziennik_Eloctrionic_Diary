@@ -9,15 +9,10 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class RolesFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'name' => array_rand(['admin', 'user', 'admin_db', 'teacher'])
+            'name' => fake()->randomElement(['admin', 'user', 'admin_db', 'teacher']),
         ];
     }
 }

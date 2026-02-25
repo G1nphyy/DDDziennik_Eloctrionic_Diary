@@ -11,17 +11,18 @@ use Random\RandomException;
 class EventFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
      * @throws RandomException
      */
     public function definition(): array
     {
+        $prefix = fake()->randomElement([
+            'Zebranie', 'Wycieczka', 'Sprawdzian', 'Dzień otwarty', 'Apel', 'Konkurs',
+        ]);
+
         return [
-            'title' => fake()->title(),
-            'description' => fake()->paragraph( random_int( 1, 3 )),
-            'date' => fake()->dateTime(),
+            'title' => $prefix . ': ' . fake()->sentence(3),
+            'description' => fake()->paragraph(random_int(1, 3)),
+            'date' => fake()->dateTimeBetween('-3 months', '+6 months'),
         ];
     }
 }

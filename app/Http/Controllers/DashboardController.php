@@ -223,6 +223,9 @@ class DashboardController extends Controller
             ->where('schools.id', $schoolId)
             ->get();
 
+        // TODO:  Check my beautiful loading animation ;)
+//        sleep(5);
+
         return response()->json([
             'class' => $Class,
         ]);
@@ -269,7 +272,10 @@ class DashboardController extends Controller
             return view('dashboards.testsHomeworks.parent_school');
         }
         if ($role_name == 'admin_db') {
-            return view('dashboards.testsHomeworks.admin_db');
+
+            $schools = searchSchools();
+
+            return view('dashboards.testsHomeworks.admin_db', compact('schools'));;
         } else {
             return redirect('/');
         }

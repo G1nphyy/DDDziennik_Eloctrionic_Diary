@@ -108,7 +108,7 @@
         <x-school-list :schools='$schools'></x-school-list>
         <div class="w-full lg:w-1/3 gap-5 flex flex-col">
             <!-- Search -->
-            <x-search></x-search>
+            <x-search schools="1"></x-search>
         </div>
     </div>
     <!--PopUp's Script -->
@@ -139,7 +139,7 @@
                                         <p class="text-base">${entry.class_name || '-'}</p>
                                     </div>
                                     <div class="mb-4">
-                                        <p class="text-sm text-gray-500 dark:text-gray-400">Teacher :</p>
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Teacher:</p>
                                         <p class="text-base">${entry.first_name + " " + entry.last_name || '-'}</p>
                                     </div>
 
@@ -529,7 +529,7 @@
                     });
 
                     document.addEventListener('click', function (e) {
-                        if (!e.target.closest('#popup-info > div') && !e.target.closest('.user-card') && !e.target.closest('#popup-schedule') && e.target.closest('#lesson-details') && e.target.closest('#lesson-details-overlay')) {
+                        if (!e.target.closest('#popup-info > div') && !e.target.closest('.user-card') && !e.target.closest('#popup-schedule') && !e.target.closest('#lesson-details') && !e.target.closest('#lesson-details-overlay') && !e.target.closest('#sidebar') && !e.target.closest('#sidebar-overlay')) {
                             popup.classList.add('hidden');
                         }
                     });

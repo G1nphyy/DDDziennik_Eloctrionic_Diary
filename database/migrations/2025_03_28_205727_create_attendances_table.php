@@ -15,9 +15,9 @@ return new class extends Migration
     {
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class, 'student_id');
-            $table->foreignIdFor(Schedule::class, 'schedule_id');
-            $table->foreignIdFor(User::class, 'teacher_id');
+            $table->foreignId('student_id')->constrained("users");
+            $table->foreignId('schedule_id')->constrained("schedules");
+            $table->foreignId('teacher_id')->constrained("users");
             $table->date('date');
             $table->enum('status', ['present', 'absent', 'late', 'excused','absent_I', 'absent_S'])->default('present');
             $table->text('comment')->nullable();

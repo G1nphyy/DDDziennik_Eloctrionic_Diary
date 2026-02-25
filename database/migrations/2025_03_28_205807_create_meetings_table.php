@@ -16,8 +16,8 @@ return new class extends Migration
     {
         Schema::create('meetings', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(schools::class, 'school_id');
-            $table->foreignIdFor(User::class , 'organizer_id');
+            $table->foreignId('school_id')->constrained("schools");
+            $table->foreignId('organizer_id')->constrained("users");
             $table->string('title');
             $table->text('description');
             $table->date('date');

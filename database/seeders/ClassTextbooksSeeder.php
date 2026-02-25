@@ -2,16 +2,14 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Class_textbooks;
 use Illuminate\Database\Seeder;
 
 class ClassTextbooksSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        //
+        // Powiązania klasa–podręcznik
+        Class_textbooks::factory(900)->create();
     }
 }

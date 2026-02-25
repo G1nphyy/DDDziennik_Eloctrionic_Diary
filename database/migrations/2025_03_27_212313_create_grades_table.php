@@ -17,12 +17,12 @@ return new class extends Migration
     {
         Schema::create('grades', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class, 'student_id');
-            $table->foreignIdFor(User::class, 'teacher_id');
-            $table->foreignIdFor(Subjects::class, 'subject_id');
+            $table->foreignId('student_id')->constrained("users");
+            $table->foreignId('teacher_id')->constrained("users");
+            $table->foreignId('subject_id')->constrained("subjects");
             $table->float('grade');
             $table->integer('weight');
-            $table->foreignIdFor(GradeCategory::class, 'category_id');
+            $table->foreignId('category_id')->constrained("grade_categories");
             $table->text('description');
             $table->timestamps();
 

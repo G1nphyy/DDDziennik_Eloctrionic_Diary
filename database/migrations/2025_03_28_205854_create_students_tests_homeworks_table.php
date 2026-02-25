@@ -16,8 +16,8 @@ return new class extends Migration
     {
         Schema::create('students_tests_homeworks', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(User::class , 'student_id');
-            $table->foreignIdFor(Tests_homeworks::class, 'test_homework_id');
+            $table->foreignId( 'student_id')->constrained('users');
+            $table->foreignId('test_homework_id')->constrained("tests_homeworks");
             $table->enum('status', ['pending', 'completed', 'missing']);
             $table->float('grade');
             $table->integer('weight');

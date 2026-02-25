@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Models\Schools;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -9,19 +11,14 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class PostFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            'title' => fake()->jobTitle(),
-            'content' => fake()->paragraph(),
-            'user_id' => fake()->numberBetween(1, 10),
-            'school_id' => fake()->numberBetween(1, 10),
-            'image_url' => fake()->imageUrl(),
+            'title' => fake()->sentence(6),
+            'content' => fake()->paragraphs(fake()->numberBetween(2, 6), true),
+            'user_id' => User::query()->inRandomOrder()->value('id') ?? 1,
+            'school_id' => Schools::query()->inRandomOrder()->value('id') ?? 1,
+            'image_url' => fake()->imageUrl(1280, 720, 'education', true),
         ];
     }
 }

@@ -13,6 +13,6 @@ class NewsletterSeeder extends Seeder
      */
     public function run(): void
     {
-        Newsletter::factory(100)->create();
+        Newsletter::factory(700)->create();
     }
 }

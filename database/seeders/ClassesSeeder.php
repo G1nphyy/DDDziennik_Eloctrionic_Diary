@@ -13,6 +13,6 @@ class ClassesSeeder extends Seeder
      */
     public function run(): void
     {
-        Classes::factory(100)->create();
+        Classes::factory(1000)->create();
     }
 }

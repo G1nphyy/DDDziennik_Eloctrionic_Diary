@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->foreignId('role_id')->constrained('roles');
-            $table->foreignIdFor(schools::class, 'school_id')->nullable();
+            $table->foreignIdFor( Schools::class, 'school_id')->nullable();
             $table->timestamps();
         });
     }

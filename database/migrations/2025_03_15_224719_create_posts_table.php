@@ -15,8 +15,8 @@ return new class extends Migration
             $table->string('title');
             $table->text('content');
             $table->string('image_url')->nullable();
-            $table->foreignIdFor( schools::class,'school_id');
-            $table->foreignIdFor( User::class, 'user_id');
+            $table->foreignId('school_id')->constrained( "Schools");
+            $table->foreignId( 'user_id')->constrained( "users");
 
             $table->timestamps();
         });
